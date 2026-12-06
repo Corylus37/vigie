@@ -158,3 +158,6 @@ date,actif,prix_cloture,action,position,valeur_poche,valeur_achat_conservation
 2026-12-04,BTC,45500.0,garder,investi,303.6586,236.0704
 2026-12-04,ETH,1414.43,garder,investi,318.904,266.0917
 2026-12-04,SOL,57.61,garder,stablecoin,333.3333,272.8305
+2026-12-05,BTC,43078.71,ACHAT,investi,299.1582,223.5079
+2026-12-05,ETH,1329.78,garder,investi,313.1178,250.1668
+2026-12-05,SOL,56.63,garder,stablecoin,333.3333,268.1894
