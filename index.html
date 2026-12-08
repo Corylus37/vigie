@@ -1003,7 +1003,7 @@ function majCarnet() {
     else et = '<span class="etat abri">À L\'ABRI</span>';
     var jt = c ? '<span class="jeton" style="background:' + (COULEUR[c] || "#5d7586") + '">' + jetonHTML(c) + "</span>" : '<span class="jeton" style="background:rgba(63,216,255,.15);color:var(--cyan)">—</span>';
     return '<div class="pos">' + jt + '<span class="nom">' + (c ? NOMS[c] || c : "Aucune crypto") + (n === "ROT" && c ? "<small>3E PLACE</small>" : "") + "</span>" + et +
-      '<span class="mt">≈ ' + dollars(V.valeurPoche(p, w.px) * ech, 0) + "</span></div>";
+      '<span class="mt">' + (p.unites > 0 && p.crypto ? "≈ " + dollars(p.unites * w.px[p.crypto] * ech, 0) : "—") + "</span></div>";
   }).join("");
 }
 function journal() {
