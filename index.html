@@ -145,6 +145,14 @@ section.bloc{padding:96px 0;border-top:1px solid var(--trait)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
 .duo .k{font:500 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
 .duo .v{font:700 24px/1.2 var(--mono)}
+.positions{margin-top:16px;border-top:1px solid rgba(140,190,220,.12);padding-top:12px}
+.positions .k{font:500 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--doux);margin-bottom:6px}
+.pos{display:flex;align-items:center;gap:10px;padding:7px 0}
+.pos .jeton{width:26px;height:26px;font-size:10px;flex:none}
+.pos .nom{font-weight:600}
+.pos .nom small{font:600 10.5px/1 var(--mono);color:var(--balise);letter-spacing:.08em;margin-left:4px}
+.pos .etat{margin-left:auto}
+.pos .mt{font:700 16px/1 var(--mono);min-width:96px;text-align:right}
 
 /* rejeu */
 .rejeu-haut{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
@@ -317,6 +325,7 @@ footer p{margin:6px 0;max-width:80ch}
             <div><div class="k">Investi en ce moment</div><div class="v" id="c-inv">—</div></div>
           </div>
           <p style="color:var(--doux);font-size:14px;margin:0">Une vigie ne bouge pas pour rien. Des jours entiers sans ordre, c'est normal : c'est le bruit qu'elle ignore.</p>
+          <div class="positions"><div class="k">Positions en ce moment</div><div id="c-pos"></div></div>
         </div>
         <div class="terminal apparait" id="journal" aria-live="polite"><span class="d">chargement du carnet…</span></div>
       </div>
@@ -986,6 +995,16 @@ function majCarnet() {
   $("c-ord").textContent = SIM.ev.length;
   var inv = 0; ["BTC", "ETH", "ROT"].forEach(function (n) { var p = ETAT.poches[n]; if (p.unites > 0) inv += p.unites * w.px[p.crypto]; });
   $("c-inv").textContent = Math.round(inv / w.v * 100) + " %";
+  var ech = PLACE / ETAT.capital;
+  $("c-pos").innerHTML = ["BTC", "ETH", "ROT"].map(function (n) {
+    var p = ETAT.poches[n], c = cryptoPoche(n), et;
+    if (p.unites > 0 && n !== "ROT" && p.vigie === 0) et = '<span class="etat krach">🪂 TRANCHES</span>';
+    else if (p.unites > 0) et = '<span class="etat investi">INVESTIE</span>';
+    else et = '<span class="etat abri">À L\'ABRI</span>';
+    var jt = c ? '<span class="jeton" style="background:' + (COULEUR[c] || "#5d7586") + '">' + jetonHTML(c) + "</span>" : '<span class="jeton" style="background:rgba(63,216,255,.15);color:var(--cyan)">—</span>';
+    return '<div class="pos">' + jt + '<span class="nom">' + (c ? NOMS[c] || c : "Aucune crypto") + (n === "ROT" && c ? "<small>3E PLACE</small>" : "") + "</span>" + et +
+      '<span class="mt">≈ ' + dollars(V.valeurPoche(p, w.px) * ech, 0) + "</span></div>";
+  }).join("");
 }
 function journal() {
   var L = [], j0 = SIM.courbe.length ? SIM.courbe[0].j : LANCEMENT;
